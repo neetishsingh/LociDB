@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locidb"
+version = "0.2.0"
+description = "The cognitive database for LLM memory — vector search, knowledge graph, temporal decay, persona, corrections, contradiction detection, audit trail, time-travel, and health scoring in one engine."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Neetish Singh"},
+]
+keywords = ["llm", "memory", "vector-database", "agent", "cognitive", "embeddings", "graph", "persona", "rag", "context", "audit-trail", "time-travel"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "sentence-transformers>=2.0",
+    "numpy>=1.24",
+    "click>=8.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.20"]
+langchain = ["langchain>=0.1"]
+all = ["openai>=1.0", "anthropic>=0.20", "langchain>=0.1"]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.21"]
+
+[project.scripts]
+loci = "locidb.cli.main:cli"
+
+[project.urls]
+Homepage = "https://github.com/neetishsingh/locidb"
+Repository = "https://github.com/neetishsingh/locidb"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["locidb*"]

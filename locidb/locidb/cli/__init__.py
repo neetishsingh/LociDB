@@ -1,0 +1,1 @@
+"""LociDB CLI module."""
